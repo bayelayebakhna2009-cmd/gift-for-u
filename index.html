@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Kalssoum 🌷</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ font-family:Georgia,serif;
+ color:#344638;
+ background:#e8f0df;
+ overflow-x:hidden;
+}
+section{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ padding:35px 18px;
+ text-align:center;
+ position:relative;
+}
+#garden{
+ background:linear-gradient(#b9d5b5,#e6edce 65%,#9bb47e);
+ overflow:hidden;
+}
+.sun{
+ position:absolute;
+ width:100px;height:100px;
+ border-radius:50%;
+ background:#fff1bd;
+ top:9%;right:12%;
+ box-shadow:0 0 65px #fff5c6;
+}
+h1{font-size:clamp(28px,7vw,42px);margin:15px}
+h2{font-size:27px;margin:18px}
+p{font-size:18px;line-height:1.8;margin:12px 0}
+.card{
+ position:relative;
+ z-index:2;
+ width:min(100%,440px);
+ padding:28px 20px;
+ border-radius:25px;
+ background:#fffdf0dc;
+ box-shadow:0 10px 35px #354e3530;
+ border:1px solid #ffffff;
+}
+button{
+ border:0;
+ background:#527b50;
+ color:white;
+ padding:15px 23px;
+ border-radius:30px;
+ font-size:16px;
+ cursor:pointer;
+ margin:15px 0;
+ font-family:inherit;
+}
+button:active{transform:scale(.96)}
+.hidden{display:none!important}
+
+/* Jardin */
+.gardenFlowers{
+ position:absolute;
+ bottom:0;
+ width:100%;
+ display:flex;
+ justify-content:space-around;
+ align-items:flex-end;
+ height:45%;
+}
+.flower{
+ font-size:48px;
+ animation:sway 3s ease-in-out infinite alternate;
+ transform-origin:bottom;
+}
+.flower:nth-child(2){font-size:65px;animation-delay:.5s}
+.flower:nth-child(3){font-size:42px;animation-delay:1s}
+.flower:nth-child(4){font-size:58px;animation-delay:.8s}
+.flower:nth-child(5){font-size:45px;animation-delay:1.3s}
+@keyframes sway{
+ from{transform:rotate(-8deg)}
+ to{transform:rotate(8deg)}
+}
+.mainFlower{
+ font-size:105px;
+ display:block;
+ cursor:pointer;
+ animation:float 2s infinite ease-in-out;
+}
+@keyframes float{
+ 50%{transform:translateY(-12px)}
+}
+.butterfly{
+ position:absolute;
+ font-size:25px;
+ animation:fly 8s linear infinite;
+}
+@keyframes fly{
+ 0%{transform:translate(-30vw,20vh)}
+ 50%{transform:translate(25vw,-10vh)}
+ 100%{transform:translate(110vw,15vh)}
+}
+
+/* Messages */
+#messages{
+ background:linear-gradient(#e8f0df,#f5ead6);
+}
+.message{
+ font-size:23px;
+ color:#47634a;
+ min-height:115px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ animation:appear 1s ease;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+/* Bougie */
+#candleScene{
+ background:linear-gradient(#243c36,#536a50);
+ color:white;
+}
+.candle{
+ font-size:105px;
+ cursor:pointer;
+ display:block;
+ animation:float 2s infinite;
+}
+.flame{
+ display:inline-block;
+ animation:flame 1s infinite alternate;
+}
+@keyframes flame{
+ from{transform:scale(.9);opacity:.8}
+ to{transform:scale(1.1);opacity:1}
+}
+.comfort{
+ font-size:20px;
+ line-height:1.9;
+ color:#fff4d8;
+ animation:appear 2s ease;
+}
+
+/* Ourson */
+#ending{
+ background:linear-gradient(#f5e6d9,#e7d6c5);
+}
+.teddy{
+ font-size:125px;
+ animation:float 2s infinite;
+}
+.endingText{
+ color:#805c4c;
+ font-size:24px;
+ line-height:1.8;
+}
+.small{font-size:14px;opacity:.8}
+</style>
+</head>
+
+<body>
+
+<!-- PREMIERE SCENE : LE JARDIN -->
+<section id="garden">
+ <div class="sun"></div>
+ <div class="butterfly">🦋</div>
+
+ <div class="card">
+  <p>Il existe des jardins remplis de fleurs...</p>
+  <h1>Mais l'une d'elles a quelque chose à te dire. 🌷</h1>
+  <p>Prends un instant et regarde bien autour de toi.</p>
+
+  <span class="mainFlower" onclick="openFlower()">🌷</span>
+  <button onclick="openFlower()">Appuie sur moi 🌸</button>
+  <p class="small">Une petite surprise t'attend...</p>
+ </div>
+
+ <div class="gardenFlowers">
+  <span class="flower">🌼</span>
+  <span class="flower">🌺</span>
+  <span class="flower">🌻</span>
+  <span class="flower">🌷</span>
+  <span class="flower">🌸</span>
+ </div>
+</section>
+
+<!-- DEUXIEME SCENE : LA FLEUR S'OUVRE -->
+<section id="flowerScene" class="hidden">
+ <div class="card">
+  <div style="font-size:100px;animation:float 2s infinite">🌸</div>
+  <h1>Waouh !</h1>
+  <p>Quelle magnifique fleur !</p>
+  <p>Et tu sais quoi ? Elle avait un petit message pour toi...</p>
+  <button onclick="startMessages()">Découvrir ses messages 💌</button>
+ </div>
+</section>
+
+<!-- TROISIEME SCENE : LES MESSAGES -->
+<section id="messages" class="hidden">
+ <div class="card">
+  <h1>Quelques mots pour toi 🌿</h1>
+  <div class="message" id="messageText"></div>
+  <p class="small" id="counter">Un petit instant...</p>
+  <button id="nextButton" class="hidden" onclick="showCandle()">
+   Continuer 🕯️
+  </button>
+ </div>
+</section>
+
+<!-- QUATRIEME SCENE : LA BOUGIE -->
+<section id="candleScene" class="hidden">
+ <div class="card" style="background:#344b3d;color:white">
+  <h1>Une petite lumière pour toi...</h1>
+  <p>Parfois, les journées ne sont pas faciles.</p>
+  <p>Mais cette petite bougie a quelque chose à te proposer.</p>
+
+  <span class="candle" onclick="lightCandle()">
+   <span class="flame">🕯️</span>
+  </span>
+
+  <p>Appuie sur la flamme pour faire disparaître tes soucis.</p>
+
+  <div id="comfortMessage" class="comfort hidden">
+   Kalssoum, n'oublie jamais que tu as de la valeur.
+   <br><br>
+   Tu n'es pas obligée d'être forte à chaque instant.
+   Tu as le droit de te reposer, de douter et de recommencer.
+   <br><br>
+   Les journées difficiles ne définissent pas la personne merveilleuse
+   que tu es.
+   <br><br>
+   Prends ton temps. Les belles choses arrivent aussi à ceux
+   qui avancent doucement. ❤️
+   <br><br>
+   Et surtout, n'oublie jamais que tu mérites le bonheur.
+  </div>
+
+  <button id="endingButton" class="hidden" onclick="showEnding()">
+   Une dernière chose... 🧸
+  </button>
+ </div>
+</section>
+
+<!-- CINQUIEME SCENE : LE NOUNOURS -->
+<section id="ending" class="hidden">
+ <div class="card">
+  <div class="teddy">🧸💗</div>
+  <h1>Hé, Kalssoum !</h1>
+  <p class="endingText">
+   Souris, tu es magnifique et ça te va mieux. ❤️
+  </p>
+  <p>
+   Ne laisse pas une mauvaise journée te faire oublier
+   toutes les belles choses qui existent en toi.
+  </p>
+  <h2>Prends soin de toi. 🌷</h2>
+  <p class="small">Une petite attention, simplement pour toi.</p>
+  <button onclick="restart()">Revoir la surprise ↻</button>
+ </div>
+</section>
+
+<script>
+function show(id){
+ document.getElementById(id).classList.remove("hidden");
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+function openFlower(){
+ show("flowerScene");
+}
+
+const messages=[
+ "Hi, having a bad day? 🌧️",
+ "Alors, prends une petite pause...",
+ "Respire. Tu n'as pas besoin de tout régler aujourd'hui. 🌿",
+ "Tu mérites aussi de la douceur et de la tranquillité.",
+ "Même les plus belles fleurs ont besoin de temps pour éclore. 🌷",
+ "Et toi aussi, tu as le droit de prendre ton temps. ❤️"
+];
+
+let index=0;
+let interval;
+
+function startMessages(){
+ show("messages");
+ index=0;
+ displayMessage();
+
+ interval=setInterval(()=>{
+  index++;
+  if(index<messages.length){
+   displayMessage();
+  }else{
+   clearInterval(interval);
+   document.getElementById("counter").textContent="Une dernière petite surprise t'attend...";
+   document.getElementById("nextButton").classList.remove("hidden");
+  }
+ },5000);
+}
+
+function displayMessage(){
+ const el=document.getElementById("messageText");
+ el.style.animation="none";
+ void el.offsetWidth;
+ el.style.animation="appear 1s ease";
+ el.textContent=messages[index];
+ document.getElementById("counter").textContent=
+ "Message "+(index+1)+" sur "+messages.length;
+}
+
+function showCandle(){
+ show("candleScene");
+}
+
+function lightCandle(){
+ document.getElementById("comfortMessage").classList.remove("hidden");
+ document.getElementById("endingButton").classList.remove("hidden");
+}
+
+function showEnding(){
+ show("ending");
+}
+
+function restart(){
+ clearInterval(interval);
+ location.reload();
+}
+</script>
+
+</body>
+</html>
